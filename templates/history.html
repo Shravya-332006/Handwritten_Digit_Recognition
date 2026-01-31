@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2 class="text-center mb-4">Your Prediction History</h2>
+
+{% if predictions %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        {% for pred in predictions %}
+        <div class="col">
+            <div class="card h-100">
+                <img src="{{ pred.image_data }}" class="card-img-top" alt="Predicted digit" style="background-color: black;">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Prediction: <span class="text-primary">{{ pred.predicted_digit }}</span></h5>
+                    <p class="card-text"><small class="text-muted">{{ pred.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</to></small></p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="text-center">You have no prediction history yet. Go to the dashboard to make one!</p>
+{% endif %}
+{% endblock content %}

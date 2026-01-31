@@ -1,0 +1,23 @@
+/* Make the canvas look more like an input area */
+#image-canvas {
+    cursor: crosshair;
+    border: 2px dashed #0d6efd;
+    background-color: #f8f9fa; /* Light gray background */
+}
+
+/* Style for the video feed */
+#video-feed {
+    border: 2px solid #343a40;
+    border-radius: 0.25rem;
+}
+
+/* History page image styling */
+.card-img-top {
+    /* MNIST is white on black, so we set a black bg */
+    background-color: #000;
+    /* Don't stretch the 28x28 image */
+    image-rendering: pixelated;
+    object-fit: contain;
+    padding: 1rem;
+    max-height: 200px;
+}

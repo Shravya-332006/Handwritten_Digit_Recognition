@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="text-center">
+    <h2>Hello, {{ username }}!</h2>
+    <p>Draw a digit, use your webcam, or upload an image to predict a handwritten digit.</p>
+</div>
+
+<div class="row mt-4 g-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Input Method</h5>
+                
+                <ul class="nav nav-tabs" id="inputTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="draw-tab" data-bs-toggle="tab" data-bs-target="#draw-pane" type="button" role="tab" aria-controls="draw-pane" aria-selected="true">Draw Digit</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="webcam-tab" data-bs-toggle="tab" data-bs-target="#webcam-pane" type="button" role="tab" aria-controls="webcam-pane" aria-selected="false">Webcam</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="upload-tab" data-bs-toggle="tab" data-bs-target="#upload-pane" type="button" role="tab" aria-controls="upload-pane" aria-selected="false">Upload</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="inputTabContent">
+                    <div class="tab-pane fade show active" id="draw-pane" role="tabpanel" aria-labelledby="draw-tab">
+                        <p class="mt-3">Draw a single digit (0-9) clearly on the canvas below.</p>
+                        <canvas id="image-canvas" width="280" height="280" class="border border-dark bg-white mx-auto d-block"></canvas>
+                        <div class="text-center mt-3">
+                            <button id="predict-button" class="btn btn-success btn-lg" disabled>Predict Digit</button>
+                            <button id="clear-canvas" class="btn btn-warning mt-2">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="webcam-pane" role="tabpanel" aria-labelledby="webcam-tab">
+                        <video id="video-feed" width="100%" height="auto" class="mt-3 bg-dark" playsinline autoplay muted></video>
+                        <button id="start-webcam" class="btn btn-secondary mt-2">Start Webcam</button>
+                        <button id="capture-image" class="btn btn-primary mt-2" disabled>Capture Image</button>
+                    </div>
+
+                    <div class="tab-pane fade" id="upload-pane" role="tabpanel" aria-labelledby="upload-tab">
+                        <input type="file" id="image-upload" class="form-control mt-3" accept="image/*">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Prediction Result</h5>
+                <h1 id="prediction-result" class="display-1">-</h1>
+                <p class="text-muted mt-3">The predicted digit is based on the image in the **Draw Digit** tab.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock scripts %}
